@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سبح الزينة - متجرك المتكامل</title>
+<style>
+* {margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Arial',sans-serif;background:#f5f0e4;overflow-x:hidden}
+
+/* الهيدر */
+header{position:fixed;top:0;width:100%;background:#8B4513;color:white;padding:15px 20px;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,0.2)}
+.header-content{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:bold}
+.cart-icon{font-size:24px;cursor:pointer;position:relative}
+.cart-count{position:absolute;top:-8px;right:-8px;background:#FFD700;color:#8B4513;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold}
+
+/* هيرو سيكشن */
+.hero{height:100vh;background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%238B4513" width="1200" height="800"/><circle fill="%23FFD700" cx="600" cy="400" r="100"/></svg>');background-size:cover;display:flex;align-items:center;justify-content:center;text-align:center;color:white}
+.hero-content h1{font-size:48px;margin-bottom:20px}
+.hero-content p{font-size:24px;margin-bottom:30px}
+.cta-button{background:#FFD700;color:#8B4513;padding:15px 40px;border:none;border-radius:30px;font-size:20px;font-weight:bold;cursor:pointer;transition:all 0.3s}
+.cta-button:hover{transform:scale(1.05)}
+
+/* الأقسام */
+section{padding:80px 20px;max-width:1200px;margin:0 auto}
+.section-title{text-align:center;font-size:36px;color:#8B4513;margin-bottom:50px}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+
+/* بطاقات المنتجات */
+.product-card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.1);transition:transform 0.3s}
+.product-card:hover{transform:translateY(-10px)}
+.product-image{height:200px;background:linear-gradient(135deg,#f5f0e4 0%,#e8dcc0 100%);display:flex;align-items:center;justify-content:center;font-size:40px}
+.product-info{padding:20px}
+.product-title{font-size:20px;color:#8B4513;margin-bottom:10px}
+.product-description{color:#555;font-size:14px;margin-bottom:15px;line-height:1.5}
+.product-price{font-size:22px;color:#8B4513;font-weight:bold;margin-bottom:15px}
+.add-to-cart{width:100%;background:#8B4513;color:white;border:none;padding:12px;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;transition:background 0.3s}
+.add-to-cart:hover{background:#A0522D}
+
+/* سلة التسوق */
+.cart-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:2000;display:none}
+.cart-sidebar{position:fixed;top:0;right:-400px;width:400px;height:100%;background:white;box-shadow:-5px 0 20px rgba(0,0,0,0.2);transition:right 0.3s;z-index:2001;padding:20px;overflow-y:auto}
+.cart-sidebar.active{right:0}
+.cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:20px;border-bottom:2px solid #eee}
+.cart-header h2{color:#8B4513}
+.close-cart{font-size:30px;cursor:pointer;color:#8B4513}
+
+/* عناصر السلة */
+.cart-item{display:flex;align-items:center;padding:15px;border-bottom:1px solid #eee}
+.cart-item-img{width:60px;height:60px;background:#e8dcc0;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-left:15px}
+.cart-item-details{flex:1}
+.cart-item-name{font-weight:bold;color:#8B4513;margin-bottom:5px}
+.cart-item-price{color:#666;font-size:14px}
+.cart-item-controls{display:flex;align-items:center;gap:10px}
+.quantity-btn{width:30px;height:30px;border:1px solid #8B4513;background:white;color:#8B4513;border-radius:50%;cursor:pointer;font-weight:bold}
+.remove-item{color:#ff4444;cursor:pointer;font-size:20px;margin-right:10px}
+
+/* إجمالي السلة */
+.cart-total{margin-top:20px;padding-top:20px;border-top:2px solid #8B4513}
+.cart-total-row{display:flex;justify-content:space-between;margin-bottom:10px;font-size:16px}
+.cart-total-row.total{font-size:20px;font-weight:bold;color:#8B4513}
+.checkout-btn{width:100%;background:#8B4513;color:white;border:none;padding:15px;border-radius:8px;font-size:18px;font-weight:bold;margin-top:20px;cursor:pointer}
+.empty-cart{text-align:center;color:#999;padding:50px 20px}
+
+/* فوتر */
+footer{background:#8B4513;color:white;text-align:center;padding:30px 20px;margin-top:50px}
+.footer-content{max-width:1200px;margin:0 auto}
+.social-links{font-size:30px;margin:15px 0}
+.social-links span{margin:0 10px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- الهيدر -->
+<header>
+<div class="header-content">
+<div class="logo">💎 سبح الزينة</div>
+<nav>
+<a href="#home" style="color:white;margin-left:20px;text-decoration:none">الرئيسية</a>
+<a href="#products" style="color:white;margin-left:20px;text-decoration:none">المتجر</a>
+</nav>
+<div class="cart-icon" onclick="toggleCart()">🛒 <span class="cart-count" id="cartCount">0</span></div>
+</div>
+</header>
+
+<!-- هيرو سيكشن -->
+<section id="home" class="hero">
+<div class="hero-content">
+<h1>أجود أنواع السبح</h1>
+<p>مصنوعات فاخرة وكهرمان طبيعي أصلي</p>
+<button class="cta-button" onclick="scrollToProducts()">تسوق الآن</button>
+</div>
+</section>
+
+<!-- المتجر -->
+<section id="products">
+<h2 class="section-title">منتجاتنا</h2>
+<div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- فوتر -->
+<footer>
+<div class="footer-content">
+<p>تواصل معنا عبر واتساب: 0500000000</p>
+<div class="social-links">
+<span>📱</span>
+<span>📧</span>
+<span>📍</span>
+</div>
+<p>جميع الحقوق محفوظة &copy; 2024</p>
+</div>
+</footer>
+
+<!-- سلة التسوق -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+<div class="cart-header">
+<h2>سلة التسوق</h2>
+<span class="close-cart" onclick="toggleCart()">&times;</span>
+</div>
+<div id="cartItems"></div>
+<div class="cart-total" id="cartTotal" style="display:none">
+<div class="cart-total-row">
+<span>المجموع:</span>
+<span id="totalPrice">0 ريال</span>
+</div>
+<button class="checkout-btn" onclick="checkout()">إتمام الطلب عبر واتساب</button>
+</div>
+<div class="empty-cart" id="emptyCart">سلتك فارغة</div>
+</div>
+
+<script>
+// بيانات المنتجات
+const products = [
+{id:1,name:'سبح فاتوران',price:150,image:'📿',category:'مصنوعات',description:'تراث عثماني أصيل'},
+{id:2,name:'سبح بكلايت',price:80,image:'🎨',category:'مصنوعات',description:'تصميم عصري'},
+{id:3,name:'سبح مستكة',price:200,image:'🌿',category:'مصنوعات',description:'رائحة عبقة طبيعية'},
+{id:4,name:'كهرمان طبيعي',price:500,image:'💎',category:'طبيعي',description:'100% كهرمان أصلي'},
+{id:5,name:'كهرمان نادر',price:1000,image:'🏺',category:'طبيعي',description:'مقتنيات نادرة'},
+{id:6,name:'كهرمان سكري',price:750,image:'🍯',category:'طبيعي',description:'شفافية عالية'}
+];
+
+// السلة
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+// عرض المنتجات
+function displayProducts() {
+const grid = document.getElementById('productsGrid');
+grid.innerHTML = products.map(p => `
+<div class="product-card">
+<div class="product-image">${p.image}</div>
+<div class="product-info">
+<h3 class="product-title">${p.name}</h3>
+<p class="product-description">${p.description}</p>
+<div class="product-price">من ${p.price} ريال</div>
+<button class="add-to-cart" onclick="addToCart(${p.id})">أضف إلى السلة</button>
+</div>
+</div>
+`).join('');
+}
+
+// إضافة للسلة
+function addToCart(id) {
+const product = products.find(p => p.id === id);
+const existing = cart.find(item => item.id === id);
+if(existing) existing.quantity++;
+else cart.push({...product, quantity: 1});
+updateCart();
+}
+
+// تحديث السلة
+function updateCart() {
+localStorage.setItem('cart', JSON.stringify(cart));
+document.getElementById('cartCount').textContent = cart.reduce((sum,item) => sum + item.quantity, 0);
+displayCart();
+}
+
+// عرض السلة
+function displayCart() {
+const container = document.getElementById('cartItems');
+const totalEl = document.getElementById('cartTotal');
+const emptyEl = document.getElementById('emptyCart');
+if(cart.length === 0) {
+container.innerHTML = '';
+totalEl.style.display = 'none';
+emptyEl.style.display = 'block';
+return;
+}
+emptyEl.style.display = 'none';
+totalEl.style.display = 'block';
+container.innerHTML = cart.map(item => `
+<div class="cart-item">
+<div class="cart-item-img">${item.image}</div>
+<div class="cart-item-details">
+<div class="cart-item-name">${item.name}</div>
+<div class="cart-item-price">${item.price} ريال</div>
+</div>
+<div class="cart-item-controls">
+<button class="quantity-btn" onclick="changeQuantity(${item.id}, -1)">-</button>
+<span>${item.quantity}</span>
+<button class="quantity-btn" onclick="changeQuantity(${item.id}, 1)">+</button>
+<span class="remove-item" onclick="removeFromCart(${item.id})">🗑️</span>
+</div>
+</div>
+`).join('');
+const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+document.getElementById('totalPrice').textContent = total + ' ريال';
+}
+
+// تغيير الكمية
+function changeQuantity(id, change) {
+const item = cart.find(i => i.id === id);
+item.quantity += change;
+if(item.quantity <= 0) removeFromCart(id);
+updateCart();
+}
+
+// إزالة من السلة
+function removeFromCart(id) {
+cart = cart.filter(item => item.id !== id);
+updateCart();
+}
+
+// تبديل السلة
+function toggleCart() {
+const sidebar = document.getElementById('cartSidebar');
+const overlay = document.getElementById('cartOverlay');
+sidebar.classList.toggle('active');
+overlay.style.display = sidebar.classList.contains('active') ? 'block' : 'none';
+}
+
+// إتمام الطلب
+function checkout() {
+if(cart.length === 0) return;
+const items = cart.map(i => `${i.name} (${i.quantity})`).join(', ');
+const total = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+const message = `طلب جديد:\nالمنتجات: ${items}\nالإجمالي: ${total} ريال`;
+window.open(`https://wa.me/966500000000?text=${encodeURIComponent(message)}`);
+}
+
+// التمرير للمنتجات
+function scrollToProducts() {
+document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+// التحميل الأولي
+displayProducts();
+updateCart();
+</script>
+</body>
+</html>
