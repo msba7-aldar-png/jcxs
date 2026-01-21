@@ -1,0 +1,31 @@
+git init
+git add index.html
+git commit -m "Add site: msba7-aldar"
+git branch -M main
+git remote add origin https://github.com/msba7-aldar-png/jcxs.git
+git push -u origin main
+
+# من نفس المجلد
+git checkout -b gh-pages
+git push -u origin gh-pages
+
+# بعد تعديل index.html أو إضافة ملفات
+git add .
+git commit -m "Update site: changes..."
+git push origin main   # أو gh-pages حسب الفرع الذي تستخدمه
+
+git init
+git add index.html
+git commit -m "Add site: msba7-aldar"
+git branch -M main
+# عدّل السطر التالي ليوجه إلى مستودعك على GitHub
+git remote add origin https://github.com/msba7-aldar-png/jcxs.git
+git push -u origin main
+
+git checkout -b feature/tasbih-site   # أو استخدم main
+git add index.html
+git commit -m "Add site: msba7-aldar"
+git push -u origin feature/tasbih-site
+
+git checkout -b gh-pages
+git push -u origin gh-pages
